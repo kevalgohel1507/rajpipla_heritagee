@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Results for "{{ query }}"{% endblock %}
+
+{% block content %}
+<section class="page-hero" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{% static 'images/gallery-hero.jpg' %}');">
+    <div class="container text-center text-white">
+        <h1 class="page-title">Search Results</h1>
+        {% if query %}
+            <p class="lead">Showing results for: <strong>"{{ query }}"</strong></p>
+        {% else %}
+            <p class="lead">Please enter a search term.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        {% if query and results %}
+            <div class="row">
+
+                {% if results.historical_events %}
+                    <div class="col-12 mb-4">
+                        <h3>Historical Events</h3>
+                        <div class="row g-4">
+                            {% for item in results.historical_events %}
+                                <div class="col-md-4">
+                                    <div class="card h-100">
+                                        {% if item.image %}
+                                            <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}">
+                                        {% endif %}
+                                        <div class="card-body">
+                                            <h5 class="card-title">{{ item.title }}</h5>
+                                            <p class="text-primary">{{ item.event_date|date:"F d, Y" }}</p>
+                                            <p class="card-text">{{ item.description|truncatewords:20 }}</p>
+                                            <a href="{% url 'heritage:history' %}#event-{{ item.id }}" class="btn btn-sm btn-primary">View Details</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if results.events %}
+                    <div class="col-12 mb-4">
+                        <h3>Upcoming Events</h3>
+                        <div class="row g-4">
+                            {% for item in results.events %}
+                                <div class="col-md-4">
+                                    <div class="card h-100">
+                                        {% if item.image %}
+                                            <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}">
+                                        {% endif %}
+                                        <div class="card-body">
+                                            <h5 class="card-title">{{ item.title }}</h5>
+                                            <p class="text-primary">{{ item.start_date|date:"M d, Y" }}</p>
+                                            <p class="card-text">{{ item.description|truncatewords:20 }}</p>
+                                            <a href="{% url 'heritage:event_detail' event_slug=item.slug %}" class="btn btn-sm btn-primary">View Details</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if results.galleries %}
+                    <div class="col-12 mb-4">
+                        <h3>Gallery Images</h3>
+                        <div class="row g-4">
+                            {% for item in results.galleries %}
+                                <div class="col-md-4">
+                                    <div class="card h-100">
+                                        {% if item.image %}
+                                            <a href="{{ item.image.url }}" data-fancybox="gallery" data-caption="{{ item.title }}">
+                                                <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}">
+                                            </a>
+                                        {% endif %}
+                                        <div class="card-body">
+                                            <h5 class="card-title">{{ item.title }}</h5>
+                                            <p class="card-text">{{ item.description|truncatewords:20 }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                
+                 </div>
+        {% elif query %}
+            <div class="text-center">
+                <h2>No Results Found</h2>
+                <p class="lead">We couldn't find anything matching your search for "{{ query }}". Please try again with different keywords.</p>
+                <a href="{% url 'heritage:home' %}" class="btn btn-primary mt-3">Back to Home</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

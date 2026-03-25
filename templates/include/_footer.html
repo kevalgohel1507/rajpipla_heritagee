@@ -1,0 +1,47 @@
+{% load static %}
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="mb-3">Rajpipla Palace</h5>
+                <p class="mb-4">A digital heritage platform dedicated to preserving and showcasing the rich history and cultural significance of Rajpipla Palace.</p>
+                <div class="social-icons">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="mb-3">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{% url 'heritage:home' %}" class="text-white text-decoration-none">Home</a></li>
+                    <li class="mb-2"><a href="{% url 'heritage:history' %}" class="text-white text-decoration-none">History</a></li>
+                    <li class="mb-2"><a href="{% url 'heritage:gallery' %}" class="text-white text-decoration-none">Gallery</a></li>
+                    <li class="mb-2"><a href="{% url 'heritage:virtual_tour' %}" class="text-white text-decoration-none">Virtual Tour</a></li>
+                    <li class="mb-2"><a href="{% url 'heritage:tour_guide' %}" class="text-white text-decoration-none">Tour Guide</a></li>
+                    <li class="mb-2"><a href="{% url 'heritage:events' %}" class="text-white text-decoration-none">Events</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="mb-3">Contact Information</h5>
+                <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Rajpipla, Narmada District, Gujarat, India</p>
+                <p class="mb-2"><i class="fas fa-phone me-2"></i> +91 12345 67890</p>
+                <p class="mb-2"><i class="fas fa-envelope me-2"></i> info@rajpiplapalace.org</p>
+                <div class="mt-4">
+                    <h6>Subscribe to our Newsletter</h6>
+                    <form class="mt-2">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email" required>
+                            <button class="btn btn-success" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <hr class="bg-white my-4">
+        <div class="text-center">
+            <p class="mb-0">&copy; {% now "Y" %} Rajpipla Palace Digital Heritage Platform. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>

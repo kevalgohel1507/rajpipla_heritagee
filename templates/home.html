@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Rajpipla Palace Digital Heritage Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div id="palaceCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#palaceCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#palaceCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#palaceCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="{% static 'images/background.jpg' %}" class="d-block w-100" alt="Rajpipla Palace">
+                <div class="carousel-caption d-none d-md-block">
+                    <h1>Welcome to Rajpipla Palace</h1>
+                    <p>A journey through the royal heritage of Gujarat</p>
+                    <a href="{% url 'heritage:history' %}" class="btn btn-success btn-lg">Explore History</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/interior.png' %}" class="d-block w-100" alt="Rajpipla Palace Interior">
+                <div class="carousel-caption d-none d-md-block">
+                    <h1>Architectural Marvel</h1>
+                    <p>Experience the grandeur of Indo-Saracenic architecture</p>
+                    <a href="{% url 'heritage:virtual_tour' %}" class="btn btn-success btn-lg">Virtual Tour</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/garden.png' %}" class="d-block w-100" alt="Rajpipla Palace Gardens">
+                <div class="carousel-caption d-none d-md-block">
+                    <h1>Upcoming Events</h1>
+                    <p>Join us for cultural events and heritage walks</p>
+                    <a href="{% url 'heritage:events' %}" class="btn btn-success btn-lg">View Events</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#palaceCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#palaceCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">About Rajpipla Palace</h2>
+                {% if palace_info %}
+                    <!-- Render description with proper formatting -->
+                    <div class="about-text">
+                        {% comment %} {{ palace_info.description|truncatewords:50|safe }} {% endcomment %}
+                        <p class="mt-3">
+                            Rajpipla is a small town in the Narmada district of Gujarat – a charming old place that served as the capital of the erstwhile kingdom of Rajpipla. Interestingly, Maharaja Vijaysinhji won the Epsom Derby – one of the world’s most prestigious horse races – back in 1934, becoming the only Indian to have ever won this race! He was part of the Gohil Rajput family, which ruled here from the 14th century till 1948, when the kingdom finally merged into the union of India. A peaceful little place with farms and banana plantations, and the Narmada river flowing close by, Rajpipla also happens to be one of the most literate towns of Gujarat, with education playing an important role here. The town has maintained a large part of its heritage and colonial charm, dotted with impressive palaces built by the royal family.
+                        </p>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box me-3">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Established</h6>
+                                    <p class="mb-0">{{ palace_info.established_year }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box me-3">
+                                    <i class="fas fa-landmark"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Architecture</h6>
+                                    <p class="mb-0">{{ palace_info.architectural_style }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{% url 'heritage:history' %}" class="btn btn-outline-primary mt-3">Read More</a>
+                {% else %}
+                    <p>
+                        Rajpipla Palace is a magnificent heritage site located in the Narmada district of Gujarat, India. Built in the early 20th century, this architectural marvel stands as a testament to the grandeur of the Rajpipla state.
+                    </p>
+                    <p class="mt-3">
+                        Rajpipla is a small town in the Narmada district of Gujarat – a charming old place that served as the capital of the erstwhile kingdom of Rajpipla. Interestingly, Maharaja Vijaysinhji won the Epsom Derby – one of the world’s most prestigious horse races – back in 1934, becoming the only Indian to have ever won this race! He was part of the Gohil Rajput family, which ruled here from the 14th century till 1948, when the kingdom finally merged into the union of India. A peaceful little place with farms and banana plantations, and the Narmada river flowing close by, Rajpipla also happens to be one of the most literate towns of Gujarat, with education playing an important role here. The town has maintained a large part of its heritage and colonial charm, dotted with impressive palaces built by the royal family. Many of these are still owned and run by its members, while some are now in the hands of the government or other private individuals. Several schools and colleges function out of erstwhile palaces and majestic houses.
+                    </p>
+                    <a href="{% url 'heritage:history' %}" class="btn btn-outline-primary mt-3">Read More</a>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <img src="{% if palace_info and palace_info.main_image %}{{ palace_info.main_image.url }}{% else %}{% static 'images/about us.jpeg.jpg' %}{% endif %}" alt="Rajpipla Palace" class="img-fluid rounded shadow">
+                    <div class="position-absolute bottom-0 end-0 p-3 bg-white rounded shadow m-4">
+                        <h5 class="mb-0">Virtual Tour Available</h5>
+                        <p class="mb-0">Experience the palace in 3D</p>
+                        <a href="{% url 'heritage:virtual_tour' %}" class="btn btn-sm btn-success mt-2">Start Tour</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Gallery Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title">Gallery</h2>
+            <a href="{% url 'heritage:gallery' %}" class="btn btn-outline-primary">View All</a>
+        </div>
+        
+        <div class="row g-4">
+    {% for image in featured_gallery %}
+        <div class="col-md-4">
+            <div class="gallery-item">
+                {% if image.image %}
+                    <img src="{{ image.image.url }}" alt="{{ image.title }}" class="img-fluid rounded">
+                {% else %}
+                    <img src="{% static 'images/default-gallery.jpg' %}" alt="{{ image.title }}" class="img-fluid rounded">
+                {% endif %}
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h5>{{ image.title }}</h5>
+                        <p>{{ image.description|truncatewords:10 }}</p>
+                        {% if image.image %}
+                            <a href="{{ image.image.url }}" class="btn btn-sm btn-light" data-fancybox="gallery" data-caption="{{ image.title }}">
+                        {% else %}
+                            <a href="{% static 'images/default-gallery.jpg' %}" class="btn btn-sm btn-light" data-fancybox="gallery" data-caption="{{ image.title }}">
+                        {% endif %}
+                            <i class="fas fa-search-plus"></i> View
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12 text-center py-5">
+            <p>No gallery images available at the moment.</p>
+        </div>
+    {% endfor %}
+</div>
+    </div>
+</section>
+
+<!-- Events Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title">Upcoming Events</h2>
+            <a href="{% url 'heritage:events' %}" class="btn btn-outline-primary">View All</a>
+        </div>
+        
+        <div class="row g-4">
+            {% for event in upcoming_events %}
+                <div class="col-md-4">
+                    <div class="card h-100 event-card">
+                        <img src="{{ event.image.url }}" class="card-img-top" alt="{{ event.title }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ event.title }}</h5>
+                            <p class="card-text">{{ event.description|truncatewords:20|safe }}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="text-muted"><i class="far fa-calendar-alt me-1"></i> {{ event.start_date|date:"M d, Y" }}</span>
+                                <a href="{% url 'heritage:event_detail' event_slug=event.slug %}" class="btn btn-sm btn-success">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center py-5">
+                    <p>No upcoming events at the moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Historical Timeline Section -->
+<section class="py-5" style='background-color: #ced4da;'>
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Historical Timeline</h2>
+        
+        <div class="timeline">
+            {% for event in latest_historical_events %}
+                <div class="timeline-item {% if forloop.counter|divisibleby:2 %}timeline-item-right{% else %}timeline-item-left{% endif %}">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>{{ event.title }}</h4>
+                        <p class="text-primary">{{ event.event_date|date:"F d, Y" }}</p>
+                        <p>{{ event.description|truncatewords:30| safe }}</p>
+                        <a href="{% url 'heritage:history' %}#event-{{ event.id }}" class="btn btn-sm btn-outline-primary">Read More</a>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="text-center py-5">
+                    <p>No historical events available at the moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-5 bg-custom-beige text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h3>Subscribe to Our Newsletter</h3>
+                <p>Stay updated with the latest events, exhibitions, and heritage news from Rajpipla Palace.</p>
+            </div>
+            <div class="col-md-6">
+                <form class="d-flex">
+                    <input type="email" class="form-control me-2" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-success">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+
+<script>
+    Fancybox.bind("[data-fancybox]", {
+        // Your custom options
+    });
+</script>
+{% endblock %}

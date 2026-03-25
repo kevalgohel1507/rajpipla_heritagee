@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}History - Rajpipla Palace Digital Heritage Platform{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<section class="page-hero" 
+         style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{% static 'images/history bg.jpg' %}') no-repeat center center / cover;">
+    <div class="container text-center text-white">
+        <h1 class="page-title">History of Rajpipla Palace</h1>
+        <p class="lead">Explore the rich heritage and royal legacy</p>
+    </div>
+</section>
+<!-- History Content Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                {% if palace %}
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="mb-4">{{ palace.title }}</h2>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <p><strong>Established:</strong> {{ palace.established_year }}</p>
+                                    <p><strong>Architectural Style:</strong> {{ palace.architectural_style }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Current Status:</strong> {{ palace.current_status }}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                {{ palace.description|safe }}
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning">
+                        <h4>No Palace Information Available</h4>
+                        <p>We're sorry, but there is currently no information available about Rajpipla Palace. Please check back later or contact us for more details.</p>
+                        <a href="{% url 'heritage:contact' %}" class="btn btn-primary">Contact Us</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Historical Events Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Historical Timeline</h2>
+        
+        <div class="timeline">
+            {% for event in historical_events %}
+                <div class="timeline-item {% if forloop.counter|divisibleby:2 %}timeline-item-right{% else %}timeline-item-left{% endif %}" id="event-{{ event.id }}">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        {% if event.image %}
+                            <img src="{{ event.image.url }}" alt="{{ event.title }}" class="img-fluid rounded mb-3">
+                        {% endif %}
+                        <h4>{{ event.title }}</h4>
+                        <p class="text-primary">{{ event.event_date|date:"F d, Y" }}</p>
+                        <div>{{ event.description|safe }}</div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="text-center py-5">
+                    <p>No historical events available at the moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

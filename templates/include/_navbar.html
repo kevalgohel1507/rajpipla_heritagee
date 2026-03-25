@@ -1,0 +1,43 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'heritage:home' %}" style='font-size: 1.2rem; font-weight: bold; display: flex; align-items: center; gap: 10px;'>
+            <img src="{% static 'images/logo.png' %}" alt="Rajpipla Palace Logo" height="40" class="navbar-logo">
+            Rajpipla Palace Unveiled
+        </a> 
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'heritage:home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if 'history' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'heritage:history' %}">History</a>  
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if 'gallery' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'heritage:gallery' %}">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if 'virtual_tour' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'heritage:virtual_tour' %}">Virtual Tour</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if 'tour_guide' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'heritage:tour_guide' %}">Tour Guide</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if 'event' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'heritage:events' %}">Events</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if 'contact' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'heritage:contact' %}">Contact</a>
+                </li>
+            </ul>
+            <form class="d-flex ms-3" action="{% url 'heritage:search' %}" method="get">
+                <input class="form-control me-2" type="search" name="q" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-light" type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>

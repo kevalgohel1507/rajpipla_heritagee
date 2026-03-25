@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static %} {% block title %}Contact - Rajpipla Palace Digital Heritage Platform{% endblock %}
+
+{% block content %}
+<section class="page-hero" 
+         style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{% static 'images/contactusbg.jpg' %}') no-repeat center center / cover;">
+    <div class="container text-center text-white">
+        <h1 class="page-title">Contact Us</h1>
+        <p class="lead">Get in touch with the Rajpipla Palace team</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="mb-4">Send us a Message</h2>
+                        
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="{{ form.name.id_for_label }}" class="form-label">Name</label>
+                                        {{ form.name }}
+                                        {% if form.name.errors %}
+                                            <div class="invalid-feedback d-block">
+                                                {{ form.name.errors }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+                                        {{ form.email }}
+                                        {% if form.email.errors %}
+                                            <div class="invalid-feedback d-block">
+                                                {{ form.email.errors }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group mb-3">
+                                        <label for="{{ form.subject.id_for_label }}" class="form-label">Subject</label>
+                                        {{ form.subject }}
+                                        {% if form.subject.errors %}
+                                            <div class="invalid-feedback d-block">
+                                                {{ form.subject.errors }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group mb-3">
+                                        <label for="{{ form.message.id_for_label }}" class="form-label">Message</label>
+                                        {{ form.message }}
+                                        {% if form.message.errors %}
+                                            <div class="invalid-feedback d-block">
+                                                {{ form.message.errors }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-success">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="section-title text-center mb-4">Contact Information</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center contact-info-card">
+                            <div class="card-body">
+                                <div class="icon-box mx-auto mb-3">
+                                    <i class="fas fa-map-marker-alt fa-2x"></i>
+                                </div>
+                                <h5>Address</h5>
+                                <p class="mb-0">Rajpipla Palace<br>Narmada District<br>Gujarat, India</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center contact-info-card">
+                            <div class="card-body">
+                                <div class="icon-box mx-auto mb-3">
+                                    <i class="fas fa-phone fa-2x"></i>
+                                </div>
+                                <h5>Phone</h5>
+                                <p class="mb-0">+91 12345 67890<br>Mon-Fri: 9:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center contact-info-card">
+                            <div class="card-body">
+                                <div class="icon-box mx-auto mb-3">
+                                    <i class="fas fa-envelope fa-2x"></i>
+                                </div>
+                                <h5>Email</h5>
+                                <p class="mb-0">info@rajpiplapalace.org<br>support@rajpiplapalace.org</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="section-title text-center mb-4">Find Us</h2>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3698.599980894088!2d73.5707738154157!3d21.81525418545873!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396006a8aaaaaaab%3A0x4a73b9846b43e8a!2sRajpipla%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1631526688176!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

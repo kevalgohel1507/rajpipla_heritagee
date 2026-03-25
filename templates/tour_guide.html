@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %} {% block title %}Tour Guide - Rajpipla Palace Digital Heritage Platform{% endblock %}
+
+{% block content %}
+<section class="page-hero" 
+         style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{% static 'images/tourguidebg.jpg' %}') no-repeat center center / cover;">
+    <div class="container text-center text-white">
+        <h1 class="page-title">Tour Guide</h1>
+        <p class="lead">Plan your visit to Rajpipla Palace</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="section-title">Visitor Information</h2>
+                <p class="leadz">Everything you need to know for your visit</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for info in tourist_info %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 tour-guide-card">
+                        {% if info.image %}
+                            <img src="{{ info.image.url }}" class="card-img-top" alt="{{ info.title }}">
+                        {% else %}
+                            <img src="{% static 'images/tour-guide-default.jpg' %}" class="card-img-top" alt="{{ info.title }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box me-3">
+                                    {% if info.category == 'location' %}
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    {% elif info.category == 'timing' %}
+                                        <i class="fas fa-clock"></i>
+                                    {% elif info.category == 'attraction' %}
+                                        <i class="fas fa-landmark"></i>
+                                    {% elif info.category == 'accommodation' %}
+                                        <i class="fas fa-bed"></i>
+                                    {% elif info.category == 'dining' %}
+                                        <i class="fas fa-utensils"></i>
+                                    {% endif %}
+                                </div>
+                                <h5 class="card-title mb-0">{{ info.title }}</h5>
+                            </div>
+                            <div class="card-text">
+                                {{ info.description|safe|truncatewords_html:30 }}
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#infoModal{{ info.id }}">
+                                Read More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal fade" id="infoModal{{ info.id }}" tabindex="-1" aria-labelledby="infoModalLabel{{ info.id }}" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="infoModalLabel{{ info.id }}">{{ info.title }}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                {{ info.description|safe }}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center py-5">
+                    <p>No tourist information available at the moment.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="section-title text-center mb-4">Location Map</h2>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3698.86851609139!2d73.5138139154378!3d21.82132338547287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396006b7b218a037%3A0xe8d017a473887413!2sRajpipla%2C%20Gujarat%2C%20India!5e0!3m2!1sen!2sus!4v1631520000000!5m2!1sen!2sus" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ event.title }} - Rajpipla Palace Digital Heritage Platform{% endblock %}
+
+{% block content %}
+<section class="page-hero" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{% if event.image %}{{ event.image.url }}{% else %}{% static 'images/events-hero.jpg' %}{% endif %}'); background-repeat: no-repeat; background-size: cover; background-position: center;">
+    <div class="container text-center text-white">
+        <h1 class="page-title">{{ event.title }}</h1>
+        <p class="lead">{{ event.start_date|date:"F d, Y g:i A" }}</p>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="event-meta mb-4">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-2"><i class="far fa-calendar-alt me-2"></i> <strong>Date:</strong> {{ event.start_date|date:"F d, Y" }}</p>
+                                    <p class="mb-2"><i class="far fa-clock me-2"></i> <strong>Time:</strong> {{ event.start_date|date:"g:i A" }} - {{ event.end_date|date:"g:i A" }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> <strong>Location:</strong> {{ event.location }}</p>
+                                    <p class="mb-2"><i class="fas fa-tag me-2"></i> <strong>Category:</strong> Heritage Event</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="event-description">
+                            {{ event.description|safe }}
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="{% url 'heritage:events' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i> Back to Events
+                            </a>
+                            <button type="button" class="btn btn-success float-end" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                <i class="fas fa-ticket-alt me-2"></i> Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    </section>
+
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="bookingModalLabel">Book Tickets for: {{ event.title }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+              <label for="{{ booking_form.name.id_for_label }}" class="form-label">Full Name</label>
+              {{ booking_form.name }}
+              {{ booking_form.name.errors }}
+          </div>
+          <div class="mb-3">
+              <label for="{{ booking_form.email.id_for_label }}" class="form-label">Email Address</label>
+              {{ booking_form.email }}
+              {{ booking_form.email.errors }}
+          </div>
+          <div class="mb-3">
+              <label for="{{ booking_form.phone_number.id_for_label }}" class="form-label">Phone Number</label>
+              {{ booking_form.phone_number }}
+              {{ booking_form.phone_number.errors }}
+          </div>
+          <div class="mb-3">
+              <label for="{{ booking_form.number_of_tickets.id_for_label }}" class="form-label">Number of Tickets</label>
+              {{ booking_form.number_of_tickets }}
+              {{ booking_form.number_of_tickets.errors }}
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
